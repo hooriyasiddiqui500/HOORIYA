@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping + Add to Cart Modal</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #2b8cff;
+      --danger: #ff4d4f;
+      --success: #28a745;
+      --text: #0f1724;
+      --muted: #6b7280;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #e9f0ff 80%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
+    }
+
+    /* ---------- SHOP SECTION ---------- */
+    .shop-container {
+      text-align: center;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 22px rgba(16, 24, 40, 0.08);
+      padding: 20px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    h2 {
+      color: var(--text);
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f9fbff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      border: 1px solid #e0e6f5;
+    }
+
+    .product button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .product button.remove {
+      background: var(--danger);
+    }
+
+    .product button:hover {
+      opacity: 0.9;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .checkout-btn {
+      margin-top: 14px;
+      background: linear-gradient(90deg, var(--accent), #0066ff);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 22px rgba(16, 24, 40, 0.08);
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e6e9f0;
+      background: #fbfdff;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    input:focus {
+      outline: 3px solid rgba(43, 140, 255, 0.12);
+      border-color: var(--accent);
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 13px;
+      display: none;
+    }
+
+    .error.show {
+      display: block;
+    }
+
+    .submit-row {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .confirm-btn {
+      background: var(--accent);
+      color: white;
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .cancel-btn {
+      background: transparent;
+      border: 1px solid #dfe7ff;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* ---------- TOAST ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 24px;
+      background: linear-gradient(90deg, var(--success), #2dbf6f);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 2000;
+      box-shadow: 0 12px 40px rgba(40, 167, 69, 0.18);
+    }
+
+    .toast.show {
+      display: block;
+      animation: pop 0.45s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: translateX(-50%) translateY(8px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🛒 SHOP SECTION -->
+  <div class="shop-container">
+    <h2>🛍️ Shopping Section</h2>
+    <div class="product-list" id="productList">
+      <div class="product" data-price="120000">
+        <span>Laptop</span>
+        <button>Add</button>
+      </div>
+      <div class="product" data-price="250000">
+        <span>LEd</span>
+        <button>Add</button>
+      </div>
+      <div class="product" data-price="8000">
+        <span>Oven</span>
+        <button>Add</button>
+      </div>
+      <div class="product" data-price="25000">
+        <span>AC</span>
+        <button>Add</button>
+      </div>
+      <div class="product" data-price="25000">
+        <span>Refrigerator</span>
+        <button>Add</button>
+      </div>
+      <div class="product" data-price="25000">
+        <span>Mobile</span>
+        <button>Add</button>
+      </div>
+    </div>
+
+    <div class="total">Total: Rs. <span id="totalPrice">0</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+
+  <!-- 💳 MODAL (FORM) -->
+  <div class="modal" id="modal">
+    <div class="card">
+      <div class="title">Checkout Form</div>
+      <p class="muted-sm">Enter your details to confirm your order</p>
+      <form id="checkoutForm" novalidate>
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="Complete Your Name" required />
+          <div class="error" id="nameError">Please enter your full name</div>
+        </div>
+
+        <div class="field">
+          <label for="email">Gmail</label>
+          <input id="email" type="email" placeholder="example@gmail.com" required />
+          <div class="error" id="emailError">Please enter a valid Gmail address</div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="03xx1234567" required />
+          <div class="error" id="phoneError">Must be at least 10 digits</div>
+        </div>
+
+
+        <div class="submit-row">
+          <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+          <button type="submit" class="confirm-btn">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Congratulations! 🎉 Your Order is Confirmed</div>
+
+  <script>
+    const products = document.querySelectorAll(".product");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const modal = document.getElementById("modal");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const form = document.getElementById("checkoutForm");
+    const toast = document.getElementById("toast");
+
+    let total = 0;
+
+    // Add/Remove Products
+    products.forEach((p) => {
+      const btn = p.querySelector("button");
+      const price = Number(p.dataset.price);
+
+      btn.addEventListener("click", () => {
+        if (btn.textContent === "Add") {
+          total += price;
+          btn.textContent = "Remove";
+          btn.classList.add("remove");
+        } else {
+          total -= price;
+          btn.textContent = "Add";
+          btn.classList.remove("remove");
+        }
+        totalPriceEl.textContent = total;
+      });
+    });
+
+    // Open Modal
+    checkoutBtn.addEventListener("click", () => {
+      if (total === 0) {
+        alert("Please add at least one product before checkout!");
+        return;
+      }
+      modal.classList.add("show");
+    });
+
+    // Close Modal
+    cancelBtn.addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("show");
+    });
+
+    // Validation
+    const fullName = document.getElementById("fullName");
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const password = document.getElementById("password");
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+    const passwordError = document.getElementById("passwordError");
+
+    function validateName() {
+      const val = fullName.value.trim();
+      if (val.length < 2) {
+        nameError.classList.add("show");
+        return false;
+      }
+      nameError.classList.remove("show");
+      return true;
+    }
+
+    function validateEmail() {
+      const val = email.value.trim();
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!re.test(val) || !/gmail\./i.test(val)) {
+        emailError.classList.add("show");
+        return false;
+      }
+      emailError.classList.remove("show");
+      return true;
+    }
+
+    function validatePhone() {
+      const digits = phone.value.replace(/\D/g, "");
+      if (digits.length < 10) {
+        phoneError.classList.add("show");
+        return false;
+      }
+      phoneError.classList.remove("show");
+      return true;
+    }
+
+    function validatePassword() {
+      const val = password.value;
+      if (val.length < 8 || !/\d/.test(val)) {
+        passwordError.classList.add("show");
+        return false;
+      }
+      passwordError.classList.remove("show");
+      return true;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (
+        !validateName() ||
+        !validateEmail() ||
+        !validatePhone() ||
+        !validatePassword()
+      )
+        return;
+
+      modal.classList.remove("show");
+      showToast();
+      form.reset();
+    });
+
+    function showToast() {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+  </script>
+</body>
+</html>

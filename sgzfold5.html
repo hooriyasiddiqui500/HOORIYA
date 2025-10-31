@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samsung Galaxy Z Fold 5 – AYRO TECH</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f8f9fa; }
+      .headline-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  height: 50px;
+  background-color: #1a3856;
+  display: flex;
+  align-items: center;
+}
+
+/* The headline text */
+.headline-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll-left 15s linear infinite;
+  font-size: 1.5em;
+  color: white;
+}
+
+/* Keyframes for scrolling animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.moving-headline {
+  margin-bottom: 20px;
+}
+
+
+
+.custom-navbar {
+  background-color: #98aec6;
+  height: 100px;
+}
+
+.custom-navbar .nav-link {
+  color: rgb(0, 0, 0) !important;
+  font-weight: 500;
+}
+
+.custom-navbar .nav-link:hover {
+  color: #616161 !important;
+}
+
+.custom-navbar .navbar-brand img {
+  height: 100px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .custom-navbar {
+    height: auto;
+    padding: 10px 0;
+  }
+  .custom-navbar .navbar-brand img {
+    height: 80px;
+  }
+}
+
+.custom-navbar .navbar-toggler {
+  border-color: rgba(0,0,0,0.3);
+}
+
+.custom-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+
+
+
+
+
+
+
+/* ✅ Bottom Navbar Styling */
+.navbar {
+  padding-top: 2px !important; 
+  padding-bottom: 2px !important; 
+  min-height: 40px !important; 
+}
+
+.navbar.bg-light {
+  background-color: #e0e0e0 !important;  /* light shade background */
+  border: 1px solid #000;                /* black 1px solid outline */
+}
+
+.navbar.bg-light .nav-link {
+  color: #000 !important;                /* black text */
+  font-weight: 600;                      /* slightly bold */
+}
+    .product-container { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 40px; padding: 60px 20px; }
+    .product-image { flex: 1; min-width: 300px; max-width: 550px; }
+    .product-image img { width: 100%; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); transform: scale(1.08); transition: transform 0.3s ease; }
+    .product-image img:hover { transform: scale(1.12); }
+    .product-info { flex: 1; min-width: 300px; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { color: rgb(17,17,48); font-family: 'Lucida Sans', sans-serif; }
+    .price { font-size: 22px; font-weight: bold; color: black; margin: 15px 0; }
+    .btn-cart { background-color: white; color: black; border: 2px solid #28a745; padding: 10px 20px; border-radius: 5px; font-weight: 500; transition: all 0.3s ease; }
+    .btn-cart:hover { background-color: #28a745; color: white; border-color: #28a745; }
+    
+    /* ---------- Modal ---------- */
+    .modal-content {
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.1);
+      border: none;
+    }
+
+    .modal-header {
+      background: #2b8cff;
+      color: white;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-control:focus {
+      border-color: #2b8cff;
+      box-shadow: 0 0 0 0.2rem rgba(43, 140, 255, 0.2);
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 20px;
+      background: linear-gradient(90deg, #28a745, #2dbf6f);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 600;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      display: block;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from { transform: translateX(-50%) translateY(10px); opacity: 0; }
+      to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+    .footer {
+background-color: #ffffff;
+  padding: 40px 20px 20px;
+  border: 1px solid black;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1 1 250px;
+  margin: 10px;
+}
+
+.footer-section h2, 
+.footer-section h3 {
+  margin-bottom: 15px;
+  color: #000000;
+}
+
+.footer-section p, 
+.footer-section a {
+  font-size: 14px;
+  color: #00000099;
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  color: #000000;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid #1c1c1c;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #2a2a2a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <header>
+  <!-- Moving Headline-->
+  <div class="headline-container">
+    <div class="headline-text"> "Upgrade Your World With Innovation"✨ </div>
+  </div>
+
+
+
+
+
+  <!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+  <img src="ayrotech4.png" alt="Logo" width="50" height="50" class="d-inline-block align-text-top">
+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="aboutus.html">About Us</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="services.html">Services</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="contactus.html">Contact Us</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="phone.html">Mobile Phones</a></li>
+            <li><a class="dropdown-item" href="laptop.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="led.html">LED-TV</a></li>
+            <li><a class="dropdown-item" href="refrigerator.html">Refrigerators</a></li>
+            <li><a class="dropdown-item" href="microwave.html">Microwave Oven</a></li>
+            <li><a class="dropdown-item" href="Air conditioner.html">Air Conditioners</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+   
+
+  <div class="product-container">
+    <div class="product-image">
+      <img src="sgalaxyzfold5.jpg" alt="Samsung Galaxy Z Fold 5">
+    </div>
+    <div class="product-info">
+      <h2>Samsung Galaxy Z Fold 5</h2>
+      <p><strong>Processor:</strong> Snapdragon 8 Gen 2 for Galaxy</p>
+      <p><strong>Display:</strong> 7.6″ Main + 6.2″ Cover AMOLED 120Hz</p>
+      <p><strong>Storage:</strong> 256 GB / 512 GB / 1 TB</p>
+      <p><strong>Camera:</strong> 50 MP + 12 MP + 10 MP Triple Camera</p>
+      <p><strong>Battery:</strong> 4400 mAh with 25W Fast Charging</p>
+      <p><strong>OS:</strong> Android 13 (One UI 5.1.1)</p>
+
+      <p class="price">Price: PKR 519,999</p>
+
+      <p>Reimagine mobility with the Galaxy Z Fold 5 – sleek, durable, and built for multitasking.</p>
+
+     
+     <div><a href="addtocart.html"><button type="button" class="btn-cart" data-bs-toggle="modal" data-bs-target="#cartModal">
+        Add to Cart
+      </button></a>
+      <a href="phone.html" class="btn btn-outline-secondary ms-2">Back to Home</a></div>
+    </div>
+  </div>
+
+<!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- Product Section -->
+      <div class="footer-section">
+        <h5 class="logo"> Products </h5>
+        <li>Mobile Phones</li>
+        <li>Laptops</li>
+        <li>Led-TV</li>
+        <li>Refrigerators</li>
+        <li>Microwave-Oven</li>
+        <li>Air Conditioners</li>
+      </div>
+
+      <!-- Links Section -->
+      <div class="footer-section">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li> 
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="footer-section">
+        <h5>Contact Us</h5>
+        <p>Email: info@ayrotech.com</p>
+        <p>Phone: +92 300 1234567</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Ayro Tech. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

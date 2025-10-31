@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AYRO TECH - Microwaves</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ========== LED page styles preserved ========== */
+
+    .headline-container {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      height: 50px;
+      background-color: #1a3856;
+      display: flex;
+      align-items: center;
+    }
+
+    .headline-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 15s linear infinite;
+      font-size: 1.5em;
+      color: white;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+   /* Navbar */
+
+.custom-navbar {
+  background-color: #98aec6;
+  height: 100px;
+}
+
+.custom-navbar .nav-link {
+  color: rgb(0, 0, 0) !important;
+  font-weight: 500;
+}
+
+.custom-navbar .nav-link:hover {
+  color: #616161 !important;
+}
+
+.custom-navbar .navbar-brand img {
+  height: 100px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .custom-navbar {
+    height: auto;
+    padding: 10px 0;
+  }
+  .custom-navbar .navbar-brand img {
+    height: 80px;
+  }
+}
+
+.custom-navbar .navbar-toggler {
+  border-color: rgba(0,0,0,0.3);
+}
+
+.custom-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+
+
+
+
+/* ✅ Bottom Navbar Styling */
+.navbar {
+  padding-top: 2px !important; 
+  padding-bottom: 2px !important; 
+  min-height: 40px !important; 
+}
+
+.navbar.bg-light {
+  background-color: #e0e0e0 !important;  /* light shade background */
+  border: 1px solid #000;                /* black 1px solid outline */
+}
+
+.navbar.bg-light .nav-link {
+  color: #000 !important;                /* black text */
+  font-weight: 600;                      /* slightly bold */
+}
+    .btn-more-info {
+      background-color: white;
+      color: #0d6efd;
+      border: 2px solid #0d6efd;
+      transition: all 0.3s ease;
+    }
+    .btn-more-info:hover,
+    .btn-more-info:focus {
+      background-color: #0d6efd;
+      color: white
+    }
+    .btn-more-info:active {
+      background-color: #0b5ed7;
+      color: white;
+      border-color: #0b5ed7;
+    }
+    /* Sidebar (LED style) */
+    .sidebar {
+      background-color:#d0d3db;
+      min-height: 100vh;
+      border-right:1px solid #dee2e6;
+      padding:20px;
+    }
+    .sidebar h5 { margin-bottom:15px; }
+    .sidebar ul { list-style:none; padding-left:0; }
+    .sidebar ul li { margin-bottom:10px; }
+    .sidebar ul li a {
+      text-decoration:none;
+      color:#212529;
+      transition: color 0.2s ease;
+      cursor:pointer;
+      display:block;
+      padding:8px 10px;
+      border-radius:6px;
+    }
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      color:#0d6efd;
+      font-weight:600;
+      background: rgba(13,110,253,0.06);
+    }
+/* ✅ Responsive Sidebar for Mobile */
+.filter-toggle {
+  display: none;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.close-filter {
+  display: none;
+  font-size: 22px;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+/* --- Mobile View --- */
+@media (max-width: 768px) {
+  .filter-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 250px;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    padding: 20px;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .close-filter {
+    display: block;
+  }
+}
+
+    /* Page background & cards (LED look) */
+    body { background: #f1f3f8; font-family: Arial, sans-serif; color:#000; }
+    .card { border-radius:8px; transition: transform .2s; }
+    .card:hover { transform: translateY(-6px); box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+    .card-img-top { height:220px; object-fit:cover; border-top-left-radius:8px; border-top-right-radius:8px; }
+
+    .btn-more-info { background-color:white; color:#0d6efd; border:2px solid #0d6efd; transition:all .3s ease; }
+    .btn-more-info:hover { background-color:#0d6efd; color:#fff; }
+
+    /* Compare section */
+    #compareSection { display:none; margin-top:24px; }
+
+    /* Footer */
+    .footer { background-color:#ffffff; padding:40px 20px 20px; border:1px solid black; }
+    .footer-container { display:flex; flex-wrap:wrap; justify-content:space-between; max-width:1200px; margin:auto; }
+    .footer-section { flex:1 1 250px; margin:10px; }
+    .footer-section h5 { margin-bottom:15px; color:#000; }
+    .footer-section p, .footer-section a { font-size:14px; color:#00000099; text-decoration:none; }
+    .footer-bottom { text-align:center; padding:10px; border-top:1px solid #1c1c1c; margin-top:20px; font-size:14px; color:#2a2a2a; }
+
+    /* Responsive */
+    @media (max-width:768px) {
+      .sidebar { min-height:auto; border-right:none; padding:10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Moving Headline -->
+    <div class="headline-container">
+      <div class="headline-text"> "Upgrade Your World With Innovation"✨ </div>
+    </div>
+
+    
+
+    <!-- Navbar (LED same) -->
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+  <img src="ayrotech4.png" alt="Logo" width="50" height="50" class="d-inline-block align-text-top">
+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="aboutus.html">About Us</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="services.html">Services</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="contactus.html">Contact Us</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="phone.html">Mobile Phones</a></li>
+            <li><a class="dropdown-item" href="laptop.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="led.html">LED-TV</a></li>
+            <li><a class="dropdown-item" href="refrigerator.html">Refrigerators</a></li>
+            <li><a class="dropdown-item" href="microwave.html">Microwave Oven</a></li>
+            <li><a class="dropdown-item" href="Air conditioner.html">Air Conditioners</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  </header>
+
+  <div class="container-fluid">
+    <div class="row">
+<button class="filter-toggle" id="filterToggle">☰ Filters</button>
+
+      <div class="col-md-2 sidebar">
+        <span class="close-filter" id="closeFilter">&times;</span>
+
+        <h5>All Microwaves</h5>
+        <ul>
+          <li><a data-filter="all" class="active">All Microwaves</a></li>
+          <li><a data-filter="dawlance">Dawlance</a></li>
+          <li><a data-filter="panasonic">Panasonic</a></li>
+          <li><a data-filter="westpoint">Westpoint</a></li>
+        </ul>
+      </div>
+
+      <!-- Products -->
+      <div class="col-md-10">
+        <div class="container mt-4">
+          <div class="row g-4" id="productContainer">
+
+            <!-- Dawlance DW-530 AF -->
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="dawlance">
+              <div class="card h-100 text-center">
+                <img src="Dawlance DW-530 AF.png" class="card-img-top" alt="Dawlance DW-530 AF">
+                <div class="card-body">
+                  <h5 class="card-title">Dawlance DW-530 AF</h5>
+                  <p class="card-text">Powerful microwave, multiple cooking modes, user-friendly controls.</p>
+                  <a href="dawlance1.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Dawlance_DW-530-AF_full_info (1).docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="dawlance_dw530af"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <!-- Panasonic NN-ST34HM -->
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="panasonic">
+              <div class="card h-100 text-center">
+                <img src="Panasonic NN-ST34HM.png" class="card-img-top" alt="Panasonic NN-ST34HM">
+                <div class="card-body">
+                  <h5 class="card-title">Panasonic NN-ST34HM</h5>
+                  <p class="card-text">Compact design, inverter technology, even heating.</p>
+                  <a href="panasonic1.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Panasonic_NN-ST34HM_full_info.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="panasonic_nnst34hm"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <!-- Westpoint WF-830DG -->
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="westpoint">
+              <div class="card h-100 text-center">
+                <img src="Westpoint WF-830DG.png" class="card-img-top" alt="Westpoint WF-830DG">
+                <div class="card-body">
+                  <h5 class="card-title">Westpoint WF-830DG</h5>
+                  <p class="card-text">Large capacity, grill function, durable build.</p>
+                  <a href="westpoint1.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Westpoint_WF-830DG (1).docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="westpoint_wf830dg"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <!-- Westpoint WF-832DG -->
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="westpoint">
+              <div class="card h-100 text-center">
+                <img src="Westpoint WF-832DG. png.webp" class="card-img-top" alt="Westpoint WF-832DG">
+                <div class="card-body">
+                  <h5 class="card-title">Westpoint WF-832DG</h5>
+                  <p class="card-text">Efficient heating, multiple presets, easy-to-clean interior.</p>
+                  <a href="westpoint2.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Westpoint_WF-832DG.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="westpoint_wf832dg"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <!-- Dawlance DW-131 HP -->
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="dawlance">
+              <div class="card h-100 text-center">
+                <img src="Dawlance DW-131 HP .png" class="card-img-top" alt="Dawlance DW-131 HP">
+                <div class="card-body">
+                  <h5 class="card-title">Dawlance DW-131 HP</h5>
+                  <p class="card-text">Reliable performance, compact footprint, energy efficient.</p>
+                  <a href="dawlance2.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Dawlance_DW-131_HP_full_info.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="dawlance_dw131hp"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <!-- Panasonic NN-SF574S -->
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="panasonic">
+              <div class="card h-100 text-center">
+                <img src="Panasonic NN-SF574S.png" class="card-img-top" alt="Panasonic NN- ">
+                <div class="card-body">
+                  <h5 class="card-title">Panasonic NN-SF574S</h5>
+                  <p class="card-text">Advanced features, inverter heating, modern controls.</p>
+                  <a href="panasonic2.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Panasonic NNSF574S.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="panasonic_nnsf574s"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Compare button -->
+        <div class="text-center mt-4">
+          <button id="compareBtn" class="btn btn-success px-4 py-2">Compare Selected</button>
+        </div>
+
+        <!-- Comparison section (LED-style) -->
+        <div id="compareSection" class="container mt-5" style="display:none;">
+          <h3 class="text-center mb-4">Microwave Comparison</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered text-center">
+              <thead class="table-dark">
+                <tr>
+                  <th>Feature</th>
+                  <th id="l1"></th>
+                  <th id="l2"></th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (same as LED) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h5 class="logo"> Products </h5>
+        <li>Mobile Phones</li>
+        <li>Laptops</li>
+        <li>Led-TV</li>
+        <li>Refrigerators</li>
+        <li>Microwave-Oven</li>
+        <li>Air Conditioners</li>
+      </div>
+
+      <div class="footer-section">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h5>Contact Us</h5>
+        <p>Email: info@ayrotech.com</p>
+        <p>Phone: +92 300 1234567</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Ayro Tech. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts (filters + compare) - exactly same behaviour as LED page -->
+  <script>
+    const microwaveData = {
+      dawlance_dw530af: {
+        name: "Dawlance DW-530 AF",
+        capacity: "30L",
+        power: "900W",
+        features: "Multiple cooking modes, easy controls",
+        price: "PKR 45,000"
+      },
+      panasonic_nnst34hm: {
+        name: "Panasonic NN-ST34HM",
+        capacity: "20L",
+        power: "800W",
+        features: "Inverter tech, even heating",
+        price: "PKR 34,000"
+      },
+      westpoint_wf830dg: {
+        name: "Westpoint WF-830DG",
+        capacity: "28L",
+        power: "900W",
+        features: "Grill function, large cavity",
+        price: "PKR 40,000"
+      },
+      westpoint_wf832dg: {
+        name: "Westpoint WF-832DG",
+        capacity: "30L",
+        power: "1000W",
+        features: "Multiple presets, easy-clean",
+        price: "PKR 48,000"
+      },
+      dawlance_dw131hp: {
+        name: "Dawlance DW-131 HP",
+        capacity: "20L",
+        power: "700W",
+        features: "Compact, energy efficient",
+        price: "PKR 28,000"
+      },
+      panasonic_nnsf574s: {
+        name: "Panasonic NN-SF574S",
+        capacity: "27L",
+        power: "1000W",
+        features: "Advanced inverter, modern controls",
+        price: "PKR 52,000"
+      }
+    };
+
+    // Sidebar filter logic (LED style)
+    document.querySelectorAll(".sidebar a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar a").forEach(a => a.classList.remove("active"));
+        link.classList.add("active");
+        const filter = link.dataset.filter;
+        document.querySelectorAll(".product-card").forEach(card => {
+          if (filter === "all" || card.dataset.brand === filter) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // Compare logic (same as LED)
+    document.getElementById("compareBtn").addEventListener("click", function () {
+      const selected = [...document.querySelectorAll(".compare-check:checked")].map(chk => chk.value);
+      if (selected.length === 0) return alert("Please select 2 microwaves to compare.");
+      if (selected.length === 1) return alert("Please select 2 microwaves to compare.");
+      if (selected.length > 2) return alert("You can only compare 2 microwaves at a time.");
+      if (selected.length === 2) showComparison(selected[0], selected[1]);
+    });
+
+    function showComparison(k1, k2) {
+      const a = microwaveData[k1];
+      const b = microwaveData[k2];
+      document.getElementById("l1").textContent = a.name;
+      document.getElementById("l2").textContent = b.name;
+      document.getElementById("compareBody").innerHTML = `
+        <tr><th>Capacity</th><td>${a.capacity}</td><td>${b.capacity}</td></tr>
+        <tr><th>Power</th><td>${a.power}</td><td>${b.power}</td></tr>
+        <tr><th>Special Features</th><td>${a.features}</td><td>${b.features}</td></tr>
+        <tr><th>Price</th><td>${a.price}</td><td>${b.price}</td></tr>
+      `;
+      document.getElementById("compareSection").style.display = "block";
+      window.scrollTo({ top: document.getElementById("compareSection").offsetTop, behavior: 'smooth' });
+    }
+  </script>
+<script>
+  const filterToggle = document.getElementById("filterToggle");
+  const sidebar = document.querySelector(".sidebar");
+  const closeFilter = document.getElementById("closeFilter");
+
+  filterToggle.addEventListener("click", () => {
+    sidebar.classList.add("active");
+  });
+
+  closeFilter.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+  });
+</script>
+  <!-- Bootstrap scripts (kept as LED) -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

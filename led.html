@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LED Products - Aryo Tech</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+       .headline-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  height: 50px;
+  background-color: #1a3856;
+  display: flex;
+  align-items: center;
+}
+
+/* The headline text */
+.headline-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll-left 15s linear infinite;
+  font-size: 1.5em;
+  color: white;
+}
+
+/* Keyframes for scrolling animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.moving-headline {
+  margin-bottom: 20px;
+}
+
+
+
+
+.custom-navbar {
+  background-color: #98aec6;
+  height: 100px;
+}
+
+.custom-navbar .nav-link {
+  color: rgb(0, 0, 0) !important;
+  font-weight: 500;
+}
+
+.custom-navbar .nav-link:hover {
+  color: #616161 !important;
+}
+
+.custom-navbar .navbar-brand img {
+  height: 100px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .custom-navbar {
+    height: auto;
+    padding: 10px 0;
+  }
+  .custom-navbar .navbar-brand img {
+    height: 80px;
+  }
+}
+
+.custom-navbar .navbar-toggler {
+  border-color: rgba(0,0,0,0.3);
+}
+
+.custom-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+
+
+
+/* ✅ Bottom Navbar Styling */
+.navbar {
+  padding-top: 2px !important; 
+  padding-bottom: 2px !important; 
+  min-height: 40px !important; 
+}
+
+.navbar.bg-light {
+  background-color: #e0e0e0 !important;  /* light shade background */
+  border: 1px solid #000;                /* black 1px solid outline */
+}
+
+.navbar.bg-light .nav-link {
+  color: #000 !important;                /* black text */
+  font-weight: 600;                      /* slightly bold */
+}
+    .btn-more-info {
+      background-color: white;
+      color: #0d6efd;
+      border: 2px solid #0d6efd;
+      transition: all 0.3s ease;
+    }
+    .btn-more-info:hover,
+    .btn-more-info:focus {
+      background-color: #0d6efd;
+      color: white
+    }
+    .btn-more-info:active {
+      background-color: #0b5ed7;
+      color: white;
+      border-color: #0b5ed7;
+    }
+    .sidebar {
+      background-color:#d0d3db;
+      min-height: 100vh;
+      border-right: 1px solid #dee2e6;
+      padding: 20px;
+    }
+    .sidebar h5 {
+      margin-bottom: 15px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 10px;
+    }
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #212529;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      color: #0d6efd;
+      font-weight: 600;
+    }
+    /* ✅ Responsive Filter Sidebar (same style as laptop page) */
+.filter-toggle {
+  display: none;
+  background-color: #0d6efd;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.close-filter {
+  display: none;
+  font-size: 22px;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+/* Mobile Responsive Filters */
+@media (max-width: 768px) {
+  .filter-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 250px;
+    height: 100%;
+    background-color: #ffffff;
+    padding: 20px;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .close-filter {
+    display: block;
+  }
+}
+
+    /* ---------- Modal ---------- */
+    .modal-content {
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.1);
+      border: none;
+    }
+
+    .modal-header {
+      background: #2b8cff;
+      color: white;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-control:focus {
+      border-color: #2b8cff;
+      box-shadow: 0 0 0 0.2rem rgba(43, 140, 255, 0.2);
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 20px;
+      background: linear-gradient(90deg, #28a745, #2dbf6f);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 600;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      display: block;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from { transform: translateX(-50%) translateY(10px); opacity: 0; }
+      to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+
+    .footer {
+background-color: #ffffff;
+  padding: 40px 20px 20px;
+  border: 1px solid black;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-section {
+  flex: 1 1 250px;
+  margin: 10px;
+}
+
+.footer-section h2, 
+.footer-section h3 {
+  margin-bottom: 15px;
+  color: #000000;
+}
+
+.footer-section p, 
+.footer-section a {
+  font-size: 14px;
+  color: #00000099;
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  color: #000000;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid #1c1c1c;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #2a2a2a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+  </style>
+</head>
+
+<body>
+       <header>
+  <!-- Moving Headline-->
+  <div class="headline-container">
+    <div class="headline-text"> "Upgrade Your World With Innovation"✨ </div>
+  </div>
+
+
+
+
+
+  <!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+  <img src="ayrotech4.png" alt="Logo" width="50" height="50" class="d-inline-block align-text-top">
+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="aboutus.html">About Us</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="services.html">Services</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="contactus.html">Contact Us</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="phone.html">Mobile Phones</a></li>
+            <li><a class="dropdown-item" href="laptop.html">Laptops</a></li>
+            <li><a class="dropdown-item" href="led.html">LED-TV</a></li>
+            <li><a class="dropdown-item" href="refrigerator.html">Refrigerators</a></li>
+            <li><a class="dropdown-item" href="microwave.html">Microwave Oven</a></li>
+            <li><a class="dropdown-item" href="Air conditioner.html">Air Conditioners</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+  <div class="container-fluid">
+    <div class="row">
+<button class="filter-toggle" id="filterToggle">☰ Filters</button>
+
+      <div class="col-md-2 sidebar">
+        <span class="close-filter" id="closeFilter">&times;</span>
+
+        <h5>All LEDs</h5>
+        <ul>
+          <li><a data-filter="all" class="active">All LEDs</a></li>
+          <li><a data-filter="samsung">Samsung</a></li>
+          <li><a data-filter="lg">LG</a></li>
+          <li><a data-filter="sony">Sony</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-10">
+               <div class="container mt-4">
+          <div class="row g-4" id="productContainer">
+
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="samsung">
+              <div class="card h-100 text-center">
+                <img src="samsung1.png" class="card-img-top" alt="Samsung LED 1">
+                <div class="card-body">
+                  <h5 class="card-title">Samsung 55" Crystal UHD LED</h5>
+                  <p class="card-text">4K UHD Resolution, HDR10+, and Smart TV features for vivid visuals.</p>
+                  <a href="samsung led1.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Samsung 55 inch Crystal UHD LED .docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="samsung1"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="samsung">
+              <div class="card h-100 text-center">
+                <img src="samsung2.png" class="card-img-top" alt="Samsung LED 2">
+                <div class="card-body">
+                  <h5 class="card-title">Samsung 65" QLED Smart TV</h5>
+                  <p class="card-text">Quantum Dot technology, Dolby Vision, and sleek modern design.</p>
+                  <a href="samsung led2.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Samsung 65.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="samsung2"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="lg">
+              <div class="card h-100 text-center">
+                <img src="lg1 (1).png" class="card-img-top" alt="LG LED 1">
+                <div class="card-body">
+                  <h5 class="card-title">LG 50" UHD Smart LED (ThinQ AI)</h5>
+                  <p class="card-text">AI Picture Engine, Magic Remote, and WebOS integration.</p>
+                  <a href="lg1.html" class="btn btn-primary">Buy Now</a>
+                  <a href="LG 50.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="lg1"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="lg">
+              <div class="card h-100 text-center">
+                <img src="lg2.png" class="card-img-top" alt="LG LED 2">
+                <div class="card-body">
+                  <h5 class="card-title">LG 65&quot; Smart LED (OLED evo C3 Series)</h5>
+                  <p class="card-text">Self-lit OLED, Dolby Vision IQ, and immersive sound.</p>
+                  <a href="lg2.html" class="btn btn-primary">Buy Now</a>
+                  <a href="LG 65.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="lg2"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="sony">
+              <div class="card h-100 text-center">
+                <img src="sony1.png" class="card-img-top" alt="Sony LED 1">
+                <div class="card-body">
+                  <h5 class="card-title">Sony Bravia 55" 4K LED TV</h5>
+                  <p class="card-text">X1 Processor, Triluminos Display, and HDR10 support.</p>
+                  <a href="sony1.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Sony Bravia 55.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="sony1"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12 product-card" data-brand="sony">
+              <div class="card h-100 text-center">
+                <img src="sony2.png" class="card-img-top" alt="Sony LED 2">
+                <div class="card-body">
+                  <h5 class="card-title">Sony Bravia 65" OLED Smart TV</h5>
+                  <p class="card-text">Cognitive XR Processor, Dolby Vision, and Smart OS.</p>
+                  <a href="sony2.html" class="btn btn-primary">Buy Now</a>
+                  <a href="Sony Bravia 65.docx" class="btn btn-more-info">More information</a><br>
+                  <input type="checkbox" class="compare-check" value="sony2"> Add To Compare
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button id="compareBtn" class="btn btn-success px-4 py-2">Compare Selected</button>
+        </div>
+
+        <div id="compareSection" class="container mt-5" style="display: none;">
+          <h3 class="text-center mb-4">LED Comparison</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered text-center">
+              <thead class="table-dark">
+                <tr>
+                  <th>Feature</th>
+                  <th id="l1"></th>
+                  <th id="l2"></th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- Product Section -->
+      <div class="footer-section">
+        <h5 class="logo"> Products </h5>
+        <li>Mobile Phones</li>
+        <li>Laptops</li>
+        <li>Led-TV</li>
+        <li>Refrigerators</li>
+        <li>Microwave-Oven</li>
+        <li>Air Conditioners</li>
+      </div>
+
+      <!-- Links Section -->
+      <div class="footer-section">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li> 
+          <li><a href="aboutus.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="footer-section">
+        <h5>Contact Us</h5>
+        <p>Email: info@ayrotech.com</p>
+        <p>Phone: +92 300 1234567</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Ayro Tech. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+
+    const ledData = {
+      samsung1: { name: "Samsung 55\" Crystal UHD LED", display: "55 inch", efficiency: "90W Power Usage", features: "4K UHD, HDR10+, Bixby & Alexa", price: "PKR 190,000" },
+      samsung2: { name: "Samsung 65\" QLED Smart TV", display: "65 inch", efficiency: "110W Power Usage", features: "Quantum Dot, Dolby Vision, Slim Design", price: "PKR 260,000" },
+      lg1: { name: "LG 50\" UHD Smart LED (ThinQ AI)", display: "50 inch", efficiency: "85W Power Usage", features: "AI Picture Engine, WebOS, Magic Remote", price: "PKR 185,000" },
+      lg2: { name: "LG 65\" OLED Smart TV", display: "65 inch", efficiency: "95W Power Usage", features: "Self-lit OLED, Dolby Vision IQ, ThinQ AI", price: "PKR 300,000" },
+      sony1: { name: "Sony Bravia 55\" 4K LED TV", display: "55 inch", efficiency: "100W Usage", features: "X1 Processor, Triluminos Display, HDR10", price: "PKR 220,000" },
+      sony2: { name: "Sony Bravia 65\" OLED Smart TV", display: "65 inch", efficiency: "105W Usage", features: "Cognitive XR Processor, Dolby Vision", price: "PKR 340,000" }
+    };
+
+    document.getElementById("compareBtn").addEventListener("click", function () {
+      const selected = [...document.querySelectorAll(".compare-check:checked")].map(chk => chk.value);
+      if (selected.length === 1) return alert("Please select 2 LEDs to compare.");
+      if (selected.length > 2) return alert("You can only compare 2 LEDs at a time.");
+      if (selected.length === 2) showComparison(selected[0], selected[1]);
+    });
+
+    function showComparison(l1Key, l2Key) {
+      const l1 = ledData[l1Key], l2 = ledData[l2Key];
+      document.getElementById("l1").textContent = l1.name;
+      document.getElementById("l2").textContent = l2.name;
+      document.getElementById("compareBody").innerHTML = `
+        <tr><th>Display Size</th><td>${l1.display}</td><td>${l2.display}</td></tr>
+        <tr><th>Energy Efficiency</th><td>${l1.efficiency}</td><td>${l2.efficiency}</td></tr>
+        <tr><th>Special Features</th><td>${l1.features}</td><td>${l2.features}</td></tr>
+        <tr><th>Price</th><td>${l1.price}</td><td>${l2.price}</td></tr>
+      `;
+      document.getElementById("compareSection").style.display = "block";
+      window.scrollTo({ top: document.getElementById("compareSection").offsetTop, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".sidebar a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar a").forEach(a => a.classList.remove("active"));
+        link.classList.add("active");
+        const filter = link.dataset.filter;
+        document.querySelectorAll(".product-card").forEach(card => {
+          if (filter === "all" || card.dataset.brand === filter) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+  <script>
+  const filterToggle = document.getElementById("filterToggle");
+  const sidebar = document.querySelector(".sidebar");
+  const closeFilter = document.getElementById("closeFilter");
+
+  filterToggle.addEventListener("click", () => {
+    sidebar.classList.add("active");
+  });
+
+  closeFilter.addEventListener("click", () => {
+    sidebar.classList.remove("active");
+  });
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+</body>
+</html>
